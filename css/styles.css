@@ -78,10 +78,10 @@ h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; text-wrap: balance;
   filter: drop-shadow(10px 12px 0 rgba(11, 20, 64, .35));
 }
 @media (min-width: 1024px) {
-  .hero-rose { right: max(1rem, calc(50% - 560px)); top: -12px; width: 330px; height: 560px; transform: rotate(-8deg); }
+  .hero-rose { right: max(1rem, calc(50% - 540px)); top: 28px; width: 300px; height: 248px; transform: rotate(-10deg); }
 }
-@media (max-width: 1023px) { .hero-rose { opacity: .3; right: -80px; } }
-@media (max-width: 640px) { .hero-rose { width: 190px; height: 320px; right: -60px; top: 10px; } }
+@media (max-width: 1023px) { .hero-rose { width: 300px; height: 248px; top: 24px; right: -60px; opacity: .3; } }
+@media (max-width: 640px) { .hero-rose { width: 200px; height: 165px; right: -50px; top: 16px; } }
 
 /* Ficha de jugador */
 .player-card {
@@ -193,7 +193,7 @@ h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; text-wrap: balance;
 /* ---------- Contacto ---------- */
 .contact { position: relative; overflow: hidden; background: var(--rose); padding: 6rem 0; }
 .contact-rose {
-  position: absolute; width: 300px; height: 500px; right: 4%; bottom: -90px;
+  position: absolute; width: 320px; height: 264px; right: 4%; bottom: -50px;
   transform: rotate(-12deg);
   filter: drop-shadow(10px 12px 0 rgba(11, 20, 64, .35));
 }
