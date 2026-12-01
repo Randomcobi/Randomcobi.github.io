@@ -30,9 +30,9 @@ const GAMES = [
     tagline: "Puzles encadenados y combate en 3D",
     year: "2025",
     engine: "Unity · C#",
-    team: "Equipo",
+    team: "En equipo, con otros desarrolladores",
     role: "Mecánicas de puzle y combate",
-    tags: ["3D", "Puzle", "Acción"],
+    tags: ["En equipo", "3D", "Puzle", "Acción"],
     color: "#FF5A36",
     ink: "#10163A",
     featured: true,
@@ -42,7 +42,7 @@ const GAMES = [
     cover: "assets/img/this-is-not-oot.jpg",
     itch: "",
     description:
-      "Juego 3D que mezcla salas de puzles con combate. Me centré en las mecánicas de los puzles y en las interacciones de pelea: daño, golpes y reacciones de los personajes.",
+      "Juego 3D que mezcla salas de puzles con combate, desarrollado en equipo con otros desarrolladores. Yo me centré en las mecánicas de los puzles y en las interacciones de pelea: daño, golpes y reacciones de los personajes.",
     highlights: [
       "Movimiento por cuadrícula completo y preciso: el personaje y los elementos del puzle se mueven casilla a casilla, siempre alineados con la grid.",
       "Mecánicas de puzle: piezas interactivas del escenario y las condiciones para resolver cada sala.",
@@ -54,9 +54,9 @@ const GAMES = [
     tagline: "Dos estilos de gameplay unidos por diálogos y transiciones",
     year: "2024",
     engine: "Unity · C#",
-    team: "Equipo",
+    team: "En equipo, con otros desarrolladores",
     role: "Sistema de diálogos e interacciones",
-    tags: ["2D", "Shoot 'em up"],
+    tags: ["En equipo", "2D", "Shoot 'em up"],
     color: "#F5C400",
     ink: "#10163A",
     video: "assets/video/stargyaru.mp4?v=2",
@@ -65,7 +65,7 @@ const GAMES = [
     cover: "assets/img/stargyaru.jpg",
     itch: "",
     description:
-      "Shoot 'em up en 2D con dos partes de gameplay distintas. Creé el sistema de diálogos, las interacciones y los cambios de escena entre los dos gameplays.",
+      "Shoot 'em up en 2D con dos partes de gameplay distintas, desarrollado en equipo con otros desarrolladores. Yo creé el sistema de diálogos, las interacciones y los cambios de escena entre los dos gameplays.",
     highlights: [
       "Cambios de escena entre los dos gameplays: el paso de un modo de juego a otro sin cortes bruscos.",
       "Sistema de diálogos: mostrar las conversaciones, avanzar entre líneas y conectarlas con el juego.",
