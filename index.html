@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Angel Luis Sáez · Programador de gameplay</title>
+  <meta name="description" content="Juegos de Angel Luis Sáez Castillejo: shooters, puzles, beat 'em ups y game jams. Vídeos, rol y retos técnicos de cada proyecto." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: "#F4F2EC",  // fondo claro (blanco cálido)
+            ink: "#10163A",    // texto / azul noche
+            rose: "#2340FF",   // azul rosa (color principal)
+            deep: "#0B1440",   // azul muy oscuro (secciones)
+            mute: "#565C7A",   // texto secundario
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', "sans-serif"],
+            sans: ['"Instrument Sans"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="bg-paper text-ink font-sans antialiased">
+  <!-- Rosa azul (dibujo propio, inspirado en la rosa azul de Ado) -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="rz-dark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2440E6" /><stop offset="1" stop-color="#0A1670" />
+      </linearGradient>
+      <linearGradient id="rz-mid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4C6BFF" /><stop offset="1" stop-color="#1630C8" />
+      </linearGradient>
+      <linearGradient id="rz-light" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9DB6FF" /><stop offset="1" stop-color="#3B5BFF" />
+      </linearGradient>
+      <linearGradient id="rz-leaf" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#1D3AA8" /><stop offset="1" stop-color="#0B1440" />
+      </linearGradient>
+    </defs>
+    <symbol id="rose" viewBox="40 30 220 370">
+      <g stroke="#0B1440" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <!-- tallo y hojas -->
+        <path d="M150 205 C146 260 158 320 150 395" fill="none" stroke-width="7" />
+        <path d="M150 205 C146 260 158 320 150 395" fill="none" stroke="#1D3AA8" stroke-width="3" />
+        <path d="M153 285 l9 -6 M147 345 l-9 -5" fill="none" stroke-width="3" />
+        <path d="M153 282 C178 250 218 252 238 262 C218 292 182 298 153 282 Z" fill="url(#rz-leaf)" />
+        <path d="M158 281 C185 270 210 266 232 263" fill="none" stroke="#3B5BFF" stroke-width="1.5" />
+        <path d="M149 330 C122 302 84 306 66 318 C88 346 124 346 149 330 Z" fill="url(#rz-leaf)" />
+        <path d="M144 329 C120 320 95 318 72 318" fill="none" stroke="#3B5BFF" stroke-width="1.5" />
+        <!-- cáliz -->
+        <path d="M150 200 L124 224 L146 214 L150 230 L154 214 L176 224 Z" fill="url(#rz-leaf)" />
+        <!-- pétalos traseros -->
+        <path d="M150 62 C108 36 52 66 66 132 C92 118 122 102 150 98 Z" fill="url(#rz-dark)" />
+        <path d="M150 62 C192 36 248 66 234 132 C208 118 178 102 150 98 Z" fill="url(#rz-dark)" />
+        <path d="M70 118 C40 152 64 206 122 212 C108 182 96 150 70 118 Z" fill="url(#rz-dark)" />
+        <path d="M230 118 C260 152 236 206 178 212 C192 182 204 150 230 118 Z" fill="url(#rz-dark)" />
+        <!-- copa -->
+        <path d="M82 122 C86 196 214 196 218 122 C192 146 108 146 82 122 Z" fill="url(#rz-mid)" />
+        <!-- capullo central -->
+        <path d="M112 104 C112 64 188 64 188 104 C176 128 124 128 112 104 Z" fill="url(#rz-mid)" />
+        <path d="M128 100 C130 78 170 78 172 100 C162 114 138 114 128 100 Z" fill="url(#rz-light)" />
+        <path d="M142 98 C143 88 158 87 160 97 C156 104 146 104 144 96" fill="none" stroke-width="2.5" />
+        <!-- pétalos interiores que envuelven -->
+        <path d="M110 100 C104 130 128 146 152 148 C146 126 134 108 110 100 Z" fill="url(#rz-light)" />
+        <path d="M190 100 C196 130 172 146 148 148 C154 126 166 108 190 100 Z" fill="url(#rz-mid)" />
+        <!-- pétalos delanteros -->
+        <path d="M80 128 C90 178 136 204 150 204 C136 172 114 144 80 128 Z" fill="url(#rz-light)" />
+        <path d="M220 128 C210 178 164 204 150 204 C164 172 186 144 220 128 Z" fill="url(#rz-mid)" />
+        <!-- brillos -->
+        <path d="M98 146 C106 168 120 182 134 190" fill="none" stroke="#DDE6FF" stroke-width="2" opacity=".7" />
+        <path d="M84 84 C92 72 106 66 120 66" fill="none" stroke="#7FA2FF" stroke-width="2" opacity=".8" />
+      </g>
+    </symbol>
+  </svg>
+
+  <a href="#juegos" class="skip">Saltar a los juegos</a>
+
+  <!-- NAV -->
+  <header class="site-header">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-2 font-display font-bold text-lg">
+        <svg class="w-5 h-8" aria-hidden="true"><use href="#rose" /></svg>
+        Angel Sáez
+      </a>
+      <ul class="flex gap-5 sm:gap-8 text-sm font-medium">
+        <li><a class="nav-link" href="#juegos">Juegos</a></li>
+        <li class="hidden sm:block"><a class="nav-link" href="#sobre-mi">Sobre mí</a></li>
+        <li><a class="nav-link" href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <svg class="hero-rose" aria-hidden="true"><use href="#rose" /></svg>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-end relative">
+        <div class="lg:col-span-7">
+          <p class="label text-paper/80 mb-5">Programador de gameplay · U-Tad</p>
+          <h1 class="font-display font-extrabold text-paper text-[2.75rem] sm:text-7xl leading-[0.95] tracking-tight mb-7">
+            Angel Luis<br />Sáez Castillejo
+          </h1>
+          <p class="text-paper/90 text-lg sm:text-xl max-w-xl leading-relaxed mb-9">
+            Programo la parte de un juego que se nota con el mando en la mano:
+            cómo responde el personaje, cómo piensa un enemigo y qué pasa cuando
+            encajas la última pieza de un puzle.
+          </p>
+          <div class="flex flex-wrap items-center gap-6">
+            <a href="#juegos" class="btn btn-paper">Ver los juegos</a>
+            <a href="assets/cv.pdf" target="_blank" class="link-paper">Descargar CV (PDF)</a>
+          </div>
+        </div>
+
+        <!-- Ficha de jugador -->
+        <aside class="lg:col-span-5 player-card" aria-label="Ficha rápida">
+          <div class="player-card__head">
+            <span class="label">Ficha de jugador</span>
+            <span class="label">P1</span>
+          </div>
+          <dl class="player-card__body">
+            <div><dt>Clase</dt><dd>Programador de gameplay</dd></div>
+            <div><dt>Formación</dt><dd>Ing. Software + Videojuegos, U-Tad (2024–2028)</dd></div>
+            <div><dt>Main</dt><dd>C++ y C#</dd></div>
+            <div><dt>Motor</dt><dd>Unity</dd></div>
+            <div><dt>Idiomas</dt><dd>Español nativo, inglés C2</dd></div>
+            <!-- TODO: confirma o cambia tu estado -->
+            <div><dt>Estado</dt><dd><span class="status-dot"></span>Buscando prácticas</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- JUEGOS -->
+    <section id="juegos" class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-28">
+      <div class="grid lg:grid-cols-12 gap-6 items-end mb-12">
+        <h2 class="lg:col-span-5 font-display font-extrabold text-5xl sm:text-6xl tracking-tight">Juegos</h2>
+        <p class="lg:col-span-7 text-mute text-lg max-w-xl lg:justify-self-end">
+          El código no lo puedo publicar, así que cada ficha cuenta qué programé yo y cómo lo resolví.
+          Si quieres ver código, te lo enseño en una entrevista.
+        </p>
+      </div>
+      <div id="games-grid" class="games-grid"></div>
+    </section>
+
+    <!-- SHOWREEL -->
+    <section id="showreel" class="bg-deep text-paper py-20 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-4">
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight mb-4">Showreel</h2>
+          <p class="text-paper/75 text-lg">Lo mejor de cada proyecto en 90 segundos.</p>
+        </div>
+        <!-- TODO: pon el ID de tu showreel de YouTube en data-youtube -->
+        <div class="lg:col-span-8 screen" data-youtube="">
+          <div class="screen-empty">
+            <svg viewBox="0 0 24 24" class="w-10 h-10" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+            <p>El showreel va aquí</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi" class="max-w-6xl mx-auto px-4 sm:px-6 py-24">
+      <div class="grid lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-7">
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight mb-8">Sobre mí</h2>
+          <div class="space-y-5 text-lg leading-relaxed max-w-2xl">
+            <p>
+              Estudio a la vez Ingeniería del Software y el grado de Desarrollo de Videojuegos en U-Tad.
+              De la ingeniería me llevo la manía de que el código se pueda leer y cambiar; de los videojuegos,
+              que todo eso da igual si el juego no se siente bien al jugarlo.
+            </p>
+            <p>
+              Casi siempre he trabajado en equipo, con artistas y diseñadores, y en game jams de 48 horas
+              donde aprendes rápido a recortar ideas y entregar algo que funcione.
+            </p>
+            <!-- TODO: añade una frase tuya: qué juegos te gustan, qué te gustaría hacer -->
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <h3 class="label text-mute mb-4">Inventario</h3>
+          <dl class="inventory">
+            <div><dt>Lenguajes</dt><dd>C++, C#, C, Python, Java, JavaScript</dd></div>
+            <div><dt>Motores</dt><dd>Unity</dd></div>
+            <div><dt>Herramientas</dt><dd>Git y GitHub, Linux, MySQL, AWS</dd></div>
+            <div><dt>Forma de trabajar</dt><dd>Scrum, code reviews, tests unitarios</dd></div>
+            <div><dt>Extra</dt><dd>CS50 Python (Harvard), Arduino</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="contact">
+      <svg class="contact-rose" aria-hidden="true"><use href="#rose" /></svg>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+        <p class="label text-paper/80 mb-4">Contacto</p>
+        <h2 class="font-display font-extrabold text-paper text-4xl sm:text-6xl tracking-tight max-w-3xl mb-10">
+          ¿Prácticas, una jam o un proyecto? Escríbeme.
+        </h2>
+        <a href="mailto:a.lsaezortega@gmail.com" class="mail-link">a.lsaezortega@gmail.com</a>
+        <div class="flex flex-wrap gap-x-8 gap-y-3 mt-10">
+          <!-- TODO: URL de tu LinkedIn -->
+          <a href="#" target="_blank" rel="noopener" class="link-paper">LinkedIn</a>
+          <!-- TODO: URL de tu itch.io (o borra el enlace) -->
+          <a href="#" target="_blank" rel="noopener" class="link-paper">itch.io</a>
+          <a href="assets/cv.pdf" target="_blank" class="link-paper">CV en PDF</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-wrap justify-between gap-4 text-sm text-mute">
+    <span>Angel Luis Sáez Castillejo · <span id="year"></span></span>
+    <a href="#inicio" class="hover:text-ink">Volver arriba ↑</a>
+  </footer>
+
+  <!-- FICHA DE JUEGO -->
+  <dialog id="game-modal" class="modal" aria-labelledby="modal-title">
+    <button class="modal-close" aria-label="Cerrar ficha">
+      <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <div id="modal-content"></div>
+  </dialog>
+
+  <script src="js/games.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

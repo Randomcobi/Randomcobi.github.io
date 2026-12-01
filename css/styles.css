@@ -1,0 +1,246 @@
+/* =========================================================
+   Paleta
+   - Azul rosa (#2340FF) es el color de la marca: hero y contacto.
+   - Cada juego tiene su propio color (en games.js): eso aporta el color "de videojuego".
+   - Neutros tintados hacia el azul, nada de #000 / #fff puros.
+   ========================================================= */
+:root {
+  --paper: #F4F2EC;
+  --ink: #10163A;
+  --rose: #2340FF;
+  --deep: #0B1440;
+  --mute: #565C7A;
+  --line: #D9D6CC;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--paper); overflow-x: hidden; }
+::selection { background: var(--rose); color: var(--paper); }
+
+h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; text-wrap: balance; }
+
+.label {
+  font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+}
+
+.skip {
+  position: absolute; left: 1rem; top: -3rem; z-index: 60;
+  background: var(--ink); color: var(--paper); padding: .5rem .9rem; border-radius: 4px;
+}
+.skip:focus { top: 1rem; }
+
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+}
+.nav-link { position: relative; }
+.nav-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+  background: var(--rose); transform: scaleX(0); transform-origin: left;
+  transition: transform 150ms var(--ease);
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* ---------- Botones y enlaces ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .85rem 1.4rem; border-radius: 6px; font-weight: 600;
+  border: 2px solid var(--ink);
+  transition: transform 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+.btn-paper { background: var(--paper); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.btn-paper:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn-paper:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+.link-paper {
+  color: var(--paper); font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
+  text-decoration-color: rgba(244, 242, 236, .45);
+  transition: text-decoration-color 150ms;
+}
+.link-paper:hover { text-decoration-color: var(--paper); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  background: var(--rose);
+  padding: 5.5rem 0 4.5rem;
+}
+@media (min-width: 1024px) { .hero { padding: 13rem 0 6.5rem; } }
+.hero-rose {
+  position: absolute; width: 340px; height: 570px; right: -30px; top: -30px;
+  transform: rotate(14deg);
+  filter: drop-shadow(10px 12px 0 rgba(11, 20, 64, .35));
+}
+@media (min-width: 1024px) {
+  .hero-rose { right: max(1rem, calc(50% - 560px)); top: -12px; width: 330px; height: 560px; transform: rotate(-8deg); }
+}
+@media (max-width: 1023px) { .hero-rose { opacity: .3; right: -80px; } }
+@media (max-width: 640px) { .hero-rose { width: 190px; height: 320px; right: -60px; top: 10px; } }
+
+/* Ficha de jugador */
+.player-card {
+  background: var(--paper); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 8px;
+  box-shadow: 8px 8px 0 var(--deep);
+}
+.player-card__head {
+  display: flex; justify-content: space-between;
+  padding: .75rem 1.25rem; border-bottom: 2px solid var(--ink);
+  background: var(--ink); color: var(--paper); border-radius: 5px 5px 0 0;
+}
+.player-card__body { padding: .5rem 1.25rem 1rem; }
+.player-card__body > div {
+  display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem;
+  padding: .7rem 0; border-bottom: 1px dashed var(--line);
+}
+.player-card__body > div:last-child { border-bottom: 0; }
+.player-card dt { color: var(--mute); font-size: .875rem; }
+.player-card dd { font-weight: 600; }
+.status-dot {
+  display: inline-block; width: .6rem; height: .6rem; margin-right: .5rem;
+  border-radius: 2px; background: #13B886; vertical-align: middle;
+}
+
+/* ---------- Juegos (bento) ---------- */
+.games-grid {
+  display: grid; gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .games-grid { grid-template-columns: repeat(2, 1fr); }
+  .game-card.is-featured { grid-column: span 2; }
+}
+@media (min-width: 1024px) {
+  .games-grid { grid-template-columns: repeat(6, 1fr); grid-auto-flow: dense; }
+  .game-card { grid-column: span 2; }
+  .game-card.is-featured { grid-column: span 4; grid-row: span 2; }
+  .game-card.is-wide { grid-column: span 3; }
+}
+
+.game-card {
+  display: flex; flex-direction: column; text-align: left; width: 100%;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 8px;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+.game-card:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
+.game-card:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+
+.game-cover {
+  position: relative; overflow: hidden; flex: 1;
+  min-height: 11rem; aspect-ratio: 16 / 10;
+  background: var(--c); color: var(--k);
+  border-bottom: 2px solid var(--ink); border-radius: 6px 6px 0 0;
+}
+.is-featured .game-cover { aspect-ratio: auto; min-height: 20rem; }
+.game-cover video, .game-cover img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+/* Portada de color cuando aún no hay imagen */
+.cover-art {
+  position: absolute; inset: 0; padding: 1.1rem 1.25rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background-image: repeating-linear-gradient(-45deg, transparent 0 14px, rgba(16, 22, 58, .07) 14px 16px);
+}
+.cover-art .num { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1rem; }
+.cover-art .big {
+  font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3rem); line-height: .95; letter-spacing: -.02em; max-width: 14ch;
+}
+.is-featured .cover-art .big { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+
+.game-meta { padding: 1rem 1.25rem 1.15rem; }
+.game-meta h3 { font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+.game-tag {
+  display: inline-block; font-size: .75rem; font-weight: 600;
+  padding: .2rem .5rem; border-radius: 4px; border: 1.5px solid var(--ink);
+}
+.game-tag.is-color { background: var(--c); color: var(--k); }
+.watch {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .8rem; font-weight: 600; color: var(--mute);
+}
+.game-card:hover .watch { color: var(--ink); }
+
+/* ---------- Showreel ---------- */
+.screen {
+  position: relative; aspect-ratio: 16 / 9; width: 100%;
+  background: #060B2A; border: 2px solid var(--paper); border-radius: 8px; overflow: hidden;
+}
+.screen iframe, .screen video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.screen-empty {
+  position: absolute; inset: 0; display: flex; flex-direction: column; gap: .75rem;
+  align-items: center; justify-content: center; color: rgba(244, 242, 236, .6);
+  background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(244, 242, 236, .035) 3px 4px);
+}
+
+/* ---------- Sobre mí ---------- */
+.inventory { border-top: 2px solid var(--ink); }
+.inventory > div {
+  display: grid; grid-template-columns: 9rem 1fr; gap: 1rem;
+  padding: .9rem 0; border-bottom: 1px solid var(--line);
+}
+.inventory dt { color: var(--mute); font-size: .9rem; }
+.inventory dd { font-weight: 500; }
+@media (max-width: 420px) { .inventory > div { grid-template-columns: 1fr; gap: .15rem; } }
+
+/* ---------- Contacto ---------- */
+.contact { position: relative; overflow: hidden; background: var(--rose); padding: 6rem 0; }
+.contact-rose {
+  position: absolute; width: 300px; height: 500px; right: 4%; bottom: -90px;
+  transform: rotate(-12deg);
+  filter: drop-shadow(10px 12px 0 rgba(11, 20, 64, .35));
+}
+@media (max-width: 1023px) { .contact-rose { opacity: .35; right: -80px; } }
+.mail-link {
+  display: inline-block; color: var(--paper);
+  font-family: "Bricolage Grotesque", sans-serif; font-weight: 700;
+  font-size: clamp(1.35rem, 4.5vw, 2.75rem); word-break: break-all;
+  border-bottom: 3px solid var(--paper); padding-bottom: .2rem;
+  transition: opacity 150ms;
+}
+.mail-link:hover { opacity: .8; }
+
+/* ---------- Ficha de juego (modal) ---------- */
+.modal {
+  width: min(820px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
+  padding: 0; border: 2px solid var(--ink); border-radius: 12px;
+  background: var(--paper); color: var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+.modal::backdrop { background: rgba(11, 20, 64, .7); }
+.modal[open] { animation: modal-in 200ms var(--ease); }
+@keyframes modal-in { from { opacity: 0; transform: translateY(12px); } }
+.modal-close {
+  position: absolute; top: .9rem; right: .9rem; z-index: 2;
+  width: 2.5rem; height: 2.5rem; display: grid; place-items: center;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink); border-radius: 6px;
+}
+.modal-close:hover { background: var(--ink); color: var(--paper); }
+.modal-band { background: var(--c); color: var(--k); padding: 1.75rem 2rem 1.5rem; border-bottom: 2px solid var(--ink); }
+.modal-band .screen { border-color: var(--ink); margin-bottom: 1.25rem; }
+.modal-band .screen-empty { color: rgba(244, 242, 236, .7); }
+.modal-inner { padding: 1.75rem 2rem 2rem; }
+@media (max-width: 640px) {
+  .modal-band { padding: 3.75rem 1.25rem 1.25rem; }
+  .modal-inner { padding: 1.25rem; }
+}
+.facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+@media (min-width: 640px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+.facts > div { background: var(--paper); padding: .75rem .9rem; }
+.facts dt { font-size: .75rem; color: var(--mute); margin-bottom: .15rem; }
+.facts dd { font-weight: 600; }
+.highlights li { display: grid; grid-template-columns: 1.5rem 1fr; padding: .6rem 0; border-bottom: 1px dashed var(--line); }
+.highlights li:last-child { border-bottom: 0; }
+.highlights li::before { content: "→"; font-weight: 700; color: var(--rose); }
+.btn-play { background: var(--ink); color: var(--paper); box-shadow: 4px 4px 0 var(--c); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
