@@ -42,14 +42,14 @@ const GAMES = [
     description:
       "Juego 3D que mezcla salas de puzles con combate. Me centré en las mecánicas de los puzles y en las interacciones de pelea: daño, golpes y reacciones de los personajes.",
     highlights: [
+      "Movimiento por cuadrícula completo y preciso: el personaje y los elementos del puzle se mueven casilla a casilla, siempre alineados con la grid.",
       "Mecánicas de puzle: piezas interactivas del escenario y las condiciones para resolver cada sala.",
       "Interacciones de combate: cálculo y aplicación del daño, impactos y reacciones al recibir golpes.",
-      // TODO: añade un reto concreto que resolvieras (qué fallaba y cómo lo arreglaste)
     ],
   },
   {
     title: "Shoot 'em up 2D",
-    tagline: "Naves, oleadas de enemigos y diálogos entre fases",
+    tagline: "Dos estilos de gameplay unidos por diálogos y transiciones",
     year: "2024",
     engine: "Por confirmar",
     team: "Equipo",
@@ -62,11 +62,11 @@ const GAMES = [
     cover: "",
     itch: "",
     description:
-      "Shoot 'em up en 2D. Creé el sistema de diálogos del juego y las mecánicas de movimiento de la nave.",
+      "Shoot 'em up en 2D con dos partes de gameplay distintas. Creé el sistema de diálogos, las mecánicas de movimiento y los cambios de escena entre los dos gameplays.",
     highlights: [
+      "Cambios de escena entre los dos gameplays: el paso de un modo de juego a otro sin cortes bruscos.",
       "Sistema de diálogos: mostrar las conversaciones, avanzar entre líneas y conectarlas con el juego.",
       "Mecánicas de movimiento: control de la nave, velocidad y límites de la pantalla.",
-      // TODO: añade un detalle concreto (cómo se definen los diálogos, qué hace especial el movimiento)
     ],
   },
   {
