@@ -57,7 +57,7 @@ grid.innerHTML = ordered
             <span class="game-tag is-color">${esc(g.engine)}</span>
             ${g.tags.map((t) => `<span class="game-tag">${esc(t)}</span>`).join("")}
           </div>
-          <span class="watch">${g.youtube ? `${PLAY_ICON} Ver vídeo` : "Ver ficha →"}</span>
+          <span class="watch">${g.youtube || g.video ? `${PLAY_ICON} Ver vídeo` : "Ver ficha →"}</span>
         </div>
       </div>
     </button>`;
@@ -83,6 +83,8 @@ const modalContent = document.getElementById("modal-content");
 function openGame(g) {
   const video = g.youtube
     ? ytEmbed(g.youtube, true)
+    : g.video
+      ? `<video src="${esc(g.video)}" ${g.cover ? `poster="${esc(g.cover)}"` : ""} controls autoplay playsinline preload="metadata"></video>`
     : g.clip
       ? `<video src="${esc(g.clip)}" controls autoplay muted loop playsinline></video>`
       : `<div class="screen-empty">${PLAY_ICON.replace("w-4 h-4", "w-10 h-10")}<p>Vídeo en camino</p></div>`;

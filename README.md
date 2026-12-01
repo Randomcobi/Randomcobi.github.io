@@ -11,6 +11,7 @@ js/games.js       ← TUS JUEGOS: edita este archivo para añadir/cambiar juegos
 js/main.js        Lógica (tarjetas, modal, rosa SVG, pétalos)
 assets/clips/     Clips cortos en bucle (.webm/.mp4, 3–6 s, sin audio, < 2 MB)
 assets/img/       Portadas y capturas
+assets/video/     Vídeos montados de cada juego y el showreel (.mp4)
 assets/cv.pdf     Tu CV (botón "Descargar CV")
 ```
 
@@ -28,8 +29,7 @@ ffmpeg -ss 12 -t 5 -i gameplay.mp4 -vf scale=1280:-2 -an -c:v libvpx-vp9 -b:v 1M
 
 ## Pendiente (TODO)
 
-- [ ] Títulos, motores y roles reales en `js/games.js`
-- [ ] ID del showreel en `index.html` (`data-youtube=""`)
+- [ ] Vídeo y clip de las game jams en `js/games.js`
 
 ## Publicar gratis
 

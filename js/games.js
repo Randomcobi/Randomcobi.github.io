@@ -12,7 +12,8 @@
    - color       Color de la "caja" del juego (cada juego uno distinto)
    - ink         Color del texto sobre ese color ("#fff" o "#10163A")
    - featured    true = tarjeta grande (pon solo uno)
-   - youtube     ID del vídeo de YouTube (lo que va tras "v="). "" = sin vídeo aún
+   - video       Vídeo propio, ej. "assets/video/mi-juego.mp4" (se ve en la ficha)
+   - youtube     ID de YouTube (lo que va tras "v="). Si hay, tiene prioridad sobre video
    - clip        Clip corto en bucle, ej. "assets/clips/shooter.webm". "" = sin clip
    - cover       Portada, ej. "assets/img/shooter.jpg". "" = portada de color
    - itch        Enlace a itch.io. "" = no se muestra
@@ -25,7 +26,7 @@
 
 const GAMES = [
   {
-    title: "Puzzle / Acción 3D",
+    title: "This is not OOT",
     tagline: "Puzles encadenados y combate en 3D",
     year: "2025",
     engine: "Unity · C#",
@@ -35,9 +36,10 @@ const GAMES = [
     color: "#FF5A36",
     ink: "#10163A",
     featured: true,
+    video: "assets/video/this-is-not-oot.mp4",
     youtube: "",
-    clip: "",
-    cover: "",
+    clip: "assets/clips/this-is-not-oot.mp4",
+    cover: "assets/img/this-is-not-oot.jpg",
     itch: "",
     description:
       "Juego 3D que mezcla salas de puzles con combate. Me centré en las mecánicas de los puzles y en las interacciones de pelea: daño, golpes y reacciones de los personajes.",
@@ -48,18 +50,19 @@ const GAMES = [
     ],
   },
   {
-    title: "Shoot 'em up 2D",
+    title: "StarGyaru",
     tagline: "Dos estilos de gameplay unidos por diálogos y transiciones",
     year: "2024",
     engine: "Unity · C#",
     team: "Equipo",
     role: "Sistema de diálogos y movimiento",
-    tags: ["2D", "Arcade"],
+    tags: ["2D", "Shoot 'em up"],
     color: "#F5C400",
     ink: "#10163A",
+    video: "assets/video/stargyaru.mp4",
     youtube: "",
-    clip: "",
-    cover: "",
+    clip: "assets/clips/stargyaru.mp4",
+    cover: "assets/img/stargyaru.jpg",
     itch: "",
     description:
       "Shoot 'em up en 2D con dos partes de gameplay distintas. Creé el sistema de diálogos, las mecánicas de movimiento y los cambios de escena entre los dos gameplays.",
