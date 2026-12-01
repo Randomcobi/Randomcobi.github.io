@@ -73,7 +73,7 @@ const GAMES = [
     title: "Game jams de 48 h",
     tagline: "Juegos completos en un fin de semana",
     year: "2024 – hoy",
-    engine: "Varios",
+    engine: "Unity · C#",
     team: "Equipos pequeños",
     role: "Sistemas de gameplay",
     tags: ["Jam", "Prototipo"],
