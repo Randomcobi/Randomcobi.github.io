@@ -12,7 +12,7 @@
    - color       Color de la "caja" del juego (cada juego uno distinto)
    - ink         Color del texto sobre ese color ("#fff" o "#10163A")
    - featured    true = tarjeta grande (pon solo uno)
-   - video       Vídeo propio, ej. "assets/video/mi-juego.mp4" (se ve en la ficha)
+   - video       Vídeo propio, ej. "assets/video/mi-juego.mp4?v=2" (se ve en la ficha)
    - youtube     ID de YouTube (lo que va tras "v="). Si hay, tiene prioridad sobre video
    - clip        Clip corto en bucle, ej. "assets/clips/shooter.webm". "" = sin clip
    - cover       Portada, ej. "assets/img/shooter.jpg". "" = portada de color
@@ -36,7 +36,7 @@ const GAMES = [
     color: "#FF5A36",
     ink: "#10163A",
     featured: true,
-    video: "assets/video/this-is-not-oot.mp4",
+    video: "assets/video/this-is-not-oot.mp4?v=2",
     youtube: "",
     clip: "assets/clips/this-is-not-oot.mp4",
     cover: "assets/img/this-is-not-oot.jpg",
@@ -59,7 +59,7 @@ const GAMES = [
     tags: ["2D", "Shoot 'em up"],
     color: "#F5C400",
     ink: "#10163A",
-    video: "assets/video/stargyaru.mp4",
+    video: "assets/video/stargyaru.mp4?v=2",
     youtube: "",
     clip: "assets/clips/stargyaru.mp4",
     cover: "assets/img/stargyaru.jpg",
