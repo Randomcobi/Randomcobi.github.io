@@ -92,10 +92,6 @@ h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; text-wrap: balance;
 .player-card__body > div:last-child { border-bottom: 0; }
 .player-card dt { color: var(--mute); font-size: .875rem; }
 .player-card dd { font-weight: 600; }
-.status-dot {
-  display: inline-block; width: .6rem; height: .6rem; margin-right: .5rem;
-  border-radius: 2px; background: #13B886; vertical-align: middle;
-}
 
 /* ---------- Juegos (bento) ---------- */
 .games-grid {

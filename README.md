@@ -30,7 +30,6 @@ ffmpeg -ss 12 -t 5 -i gameplay.mp4 -vf scale=1280:-2 -an -c:v libvpx-vp9 -b:v 1M
 
 - [ ] Títulos, motores y roles reales en `js/games.js`
 - [ ] ID del showreel en `index.html` (`data-youtube=""`)
-- [ ] URLs de LinkedIn e itch.io en la sección de contacto
 
 ## Publicar gratis
 
