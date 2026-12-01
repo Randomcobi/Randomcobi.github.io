@@ -11,12 +11,6 @@ const pad = (n) => String(n).padStart(2, "0");
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// ---------- Showreel ----------
-document.querySelectorAll(".screen[data-youtube]").forEach((el) => {
-  const id = el.dataset.youtube.trim();
-  if (id) el.innerHTML = ytEmbed(id);
-});
-
 // ---------- Tarjetas ----------
 const grid = document.getElementById("games-grid");
 
@@ -84,7 +78,7 @@ function openGame(g) {
   const video = g.youtube
     ? ytEmbed(g.youtube, true)
     : g.video
-      ? `<video src="${esc(g.video)}" ${g.cover ? `poster="${esc(g.cover)}"` : ""} controls autoplay playsinline preload="metadata"></video>`
+      ? `<video src="${esc(g.video)}" ${g.cover ? `poster="${esc(g.cover)}"` : ""} controls autoplay muted playsinline preload="metadata"></video>`
     : g.clip
       ? `<video src="${esc(g.clip)}" controls autoplay muted loop playsinline></video>`
       : `<div class="screen-empty">${PLAY_ICON.replace("w-4 h-4", "w-10 h-10")}<p>Vídeo en camino</p></div>`;

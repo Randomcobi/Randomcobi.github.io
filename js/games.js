@@ -19,9 +19,6 @@
    - itch        Enlace a itch.io. "" = no se muestra
    - description Qué es el juego, en 1-2 frases
    - highlights  Lo que programaste y cómo lo resolviste (2-4 puntos, con detalle)
-
-   ⚠ TODO: estos datos salen de tu CV y son genéricos.
-   Cambia títulos, motores, equipos y roles por los reales.
    ========================================================= */
 
 const GAMES = [
