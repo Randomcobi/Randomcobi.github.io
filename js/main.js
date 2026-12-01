@@ -57,7 +57,7 @@ grid.innerHTML = ordered
             <span class="game-tag is-color">${esc(g.engine)}</span>
             ${g.tags.map((t) => `<span class="game-tag">${esc(t)}</span>`).join("")}
           </div>
-          <span class="watch">${g.youtube || g.video ? `${PLAY_ICON} Ver vídeo` : "Ver ficha →"}</span>
+          <span class="watch">${g.youtube || g.video ? `${PLAY_ICON} Ver vídeo` : "Ver detalles →"}</span>
         </div>
       </div>
     </button>`;
@@ -76,7 +76,7 @@ grid.querySelectorAll(".game-card").forEach((card) => {
   card.addEventListener("blur", stop);
 });
 
-// ---------- Ficha de juego ----------
+// ---------- Detalle del juego ----------
 const modal = document.getElementById("game-modal");
 const modalContent = document.getElementById("modal-content");
 
