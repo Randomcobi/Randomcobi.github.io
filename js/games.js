@@ -51,7 +51,7 @@ const GAMES = [
     title: "Shoot 'em up 2D",
     tagline: "Dos estilos de gameplay unidos por diálogos y transiciones",
     year: "2024",
-    engine: "Por confirmar",
+    engine: "Unity · C#",
     team: "Equipo",
     role: "Sistema de diálogos y movimiento",
     tags: ["2D", "Arcade"],
