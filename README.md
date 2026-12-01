@@ -1,36 +1,30 @@
-# Portfolio de videojuegos
+# Angel Luis Sáez Castillejo · Portfolio
 
-Web estática (HTML + Tailwind por CDN + JS sin dependencias). Ábrela con doble clic en `index.html` o con la extensión Live Server de VS Code.
+Este repositorio es mi portfolio de videojuegos: **[randomcobi.github.io](https://randomcobi.github.io)**
 
-## Estructura
+Soy programador de gameplay. Estudio a la vez el Grado en Ingeniería del Software y el Grado en Desarrollo de Videojuegos en U-Tad (2024 – 2028). Me centro en lo que se nota al jugar: cómo responde el personaje, cómo funcionan las mecánicas y cómo encaja todo dentro del juego.
 
-```
-index.html        Página (secciones: inicio, showreel, juegos, sobre mí, contacto)
-css/styles.css    Estilos propios (paleta azul rosa, tarjetas, modal)
-js/games.js       ← TUS JUEGOS: edita este archivo para añadir/cambiar juegos
-js/main.js        Lógica (tarjetas, modal, rosa SVG, pétalos)
-assets/clips/     Clips cortos en bucle (.webm/.mp4, 3–6 s, sin audio, < 2 MB)
-assets/img/       Portadas y capturas
-assets/video/     Vídeos montados de cada juego y el showreel (.mp4)
-assets/cv.pdf     Tu CV (botón "Descargar CV")
-```
+## Proyectos
 
-## Añadir un juego
+- **This is not OOT**: juego 3D de puzles y acción hecho en equipo en Unity. Programé el movimiento por cuadrícula, las mecánicas de puzle y las interacciones de combate.
+- **StarGyaru**: shoot 'em up 2D con dos estilos de gameplay, hecho en equipo en Unity. Programé el sistema de diálogos, las interacciones y los cambios de escena entre los dos gameplays.
+- **Game jams de 48 h**: juegos completos en un fin de semana con equipos pequeños.
 
-1. Sube el tráiler a YouTube (puede ser "oculto") y copia el ID (lo que va tras `v=`).
-2. Añade un objeto nuevo en `js/games.js` con `youtube: "TU_ID"`.
-3. Opcional: un clip corto en `assets/clips/` y ponlo en `clip`. Se reproduce al pasar el ratón por la tarjeta.
+## Habilidades
 
-Crear un clip con ffmpeg (5 s desde el segundo 12, 720p, sin audio):
+- **Lenguajes:** C++, C#, C, Python, Java, JavaScript
+- **Motores:** Unity, Unreal Engine
+- **Herramientas:** Git y GitHub, Linux, MySQL, AWS
+- **Forma de trabajar:** Scrum, code reviews, tests unitarios
+- **Idiomas:** español nativo, inglés C2
 
-```
-ffmpeg -ss 12 -t 5 -i gameplay.mp4 -vf scale=1280:-2 -an -c:v libvpx-vp9 -b:v 1M assets/clips/mi-juego.webm
-```
+## Formación
 
-## Pendiente (TODO)
+- Grado en Ingeniería del Software, U-Tad (2024 – 2028)
+- Grado en Desarrollo de Videojuegos, U-Tad (2024 – 2028)
+- CS50's Introduction to Programming with Python, Harvard Online (2024 – 2025)
 
-- [ ] Vídeo y clip de las game jams en `js/games.js`
+## Contacto
 
-## Publicar gratis
-
-GitHub Pages: sube esta carpeta a un repositorio y activa Settings → Pages → rama `main`.
+- Email: [a.lsaezortega@gmail.com](mailto:a.lsaezortega@gmail.com)
+- LinkedIn: [angel-luis-saez-castillejo](https://www.linkedin.com/in/angel-luis-saez-castillejo/)
