@@ -55,7 +55,7 @@ const GAMES = [
     year: "2024",
     engine: "Unity · C#",
     team: "Equipo",
-    role: "Sistema de diálogos y movimiento",
+    role: "Sistema de diálogos e interacciones",
     tags: ["2D", "Shoot 'em up"],
     color: "#F5C400",
     ink: "#10163A",
@@ -65,11 +65,11 @@ const GAMES = [
     cover: "assets/img/stargyaru.jpg",
     itch: "",
     description:
-      "Shoot 'em up en 2D con dos partes de gameplay distintas. Creé el sistema de diálogos, las mecánicas de movimiento y los cambios de escena entre los dos gameplays.",
+      "Shoot 'em up en 2D con dos partes de gameplay distintas. Creé el sistema de diálogos, las interacciones y los cambios de escena entre los dos gameplays.",
     highlights: [
       "Cambios de escena entre los dos gameplays: el paso de un modo de juego a otro sin cortes bruscos.",
       "Sistema de diálogos: mostrar las conversaciones, avanzar entre líneas y conectarlas con el juego.",
-      "Mecánicas de movimiento: control de la nave, velocidad y límites de la pantalla.",
+      "Interacciones: cómo responde la nave a lo que pasa en la partida y cómo se conectan los eventos del juego con los diálogos.",
     ],
   },
   {
